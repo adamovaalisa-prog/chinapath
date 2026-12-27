@@ -79,8 +79,8 @@
   function programCard(p, u) {
     return '<article class="card">' +
       '<div class="card-head"><div>' +
-        '<h3>' + esc(u ? u.name_ru : p.university_name) + '</h3>' +
-        '<div class="muted">' + esc(DEGREE_LABEL[p.degree]||p.degree) + ' · ' + esc(FIELD_LABEL[p.field]||p.field) + ' · ' + esc(LANGUAGE_LABEL[p.language]||p.language) + ' · ' + esc(u ? u.city : p.university_city) + '</div>' +
+        '<h3>' + esc(u ? u.name_ru : 'Вуз') + '</h3>' +
+        '<div class="muted">' + esc(DEGREE_LABEL[p.degree]||p.degree) + ' · ' + esc(FIELD_LABEL[p.field]||p.field) + ' · ' + esc(LANGUAGE_LABEL[p.language]||p.language) + ' · ' + esc(u ? u.city : 'Город') + '</div>' +
       '</div><span class="badge badge-demo">Информация с официального источника</span></div>' +
       '<p style="margin-top:8px">' + hskText(p.hsk_required) + ' · ' + (p.scholarship_available ? 'Стипендия: да' : 'Стипендия: нет') +
         (p.deadline ? ' · Срок: ' + esc(p.deadline) : '') +
@@ -105,7 +105,7 @@
 
     var list = state.allPrograms.filter(function(p) {
       var u = state.allUniversities.find(function(u){ return u.id === p.university_id; });
-      if (!u && !p.university_name) return false;
+      if (!u) return false;
       if (degree && p.degree !== degree) return false;
       if (field && p.field !== field) return false;
       if (language && p.language !== language) return false;

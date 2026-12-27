@@ -1,0 +1,38 @@
+[
+  {
+    "id": "blcu",
+    "name_ru": "Бейхингский язык и торговый университет (БГУИТ)",
+    "name_en": "Beijing Language and Commerce University",
+    "city": "Пекин",
+    "website": "https://www.blcu.edu.cn",
+    "source_url": "https://ibs.blcu.edu.cn",
+    "source_title": "Admissions",
+    "accessed_at": "2026-12-26",
+    "verification_status": "source_only",
+    "notes": "Данные с официального сайта; экспертная проверка не проводилась"
+  },
+  {
+    "id": "dut",
+    "name_ru": "Даляньский технологический университет",
+    "name_en": "Dalian University of Technology",
+    "city": "Далянь",
+    "website": "https://www.dlut.edu.cn",
+    "source_url": "https://intl.dlut.edu.cn",
+    "source_title": "Admissions",
+    "accessed_at": "2026-12-26",
+    "verification_status": "source_only",
+    "notes": "Данные с официального сайта; экспертная проверка не проводилась"
+  },
+  {
+    "id": "nenu",
+    "name_ru": "Северо-Восточный нормальный университет",
+    "name_en": "Northeast Normal University",
+    "city": "Чанчунь",
+    "website": "https://www.nenu.edu.cn",
+    "source_url": "https://scs.nenu.edu.cn",
+    "source_title": "School of Chinese as a Second Language",
+    "accessed_at": "2026-12-26",
+    "verification_status": "source_only",
+    "notes": "Данные с официального сайта; экспертная проверка не проводилась"
+  }
+]

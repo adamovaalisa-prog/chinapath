@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChinaPath MVP — гид по вузам Китая</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <button id="backBtn" class="btn btn-ghost hidden" type="button" data-action="back">← Назад</button>
+    <div class="brand" data-nav="home">ChinaPath <span>MVP</span></div>
+    <button class="btn btn-ghost" type="button" data-action="open-reset">Сбросить данные</button>
+  </div>
+</header>
+
+<div id="storageBanner" class="banner hidden">
+  Хранилище браузера недоступно. Прогресс и профиль будут работать только до перезагрузки страницы.
+</div>
+
+<main id="app">
+
+  <section id="screen-home" class="screen">
+    <h1>ChinaPath — гид по вузам Китая</h1>
+    <p class="lead">Структурированный список программ Китая по вашим формальным параметрам и персональный чек-лист документов со ссылками на официальные страницы и датой обращения.</p>
+    <div class="notice">Данные перенесены с официальных страниц вузов; экспертная проверка не проводилась, сервис не заменяет консультацию эксперта и не гарантирует поступление.</div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" data-action="start-form">Подобрать программу</button>
+      <button class="btn" type="button" data-action="go-catalog">Открыть каталог</button>
+      <button class="btn" type="button" data-action="go-faq">FAQ</button>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><strong>Бесплатно</strong><span class="muted">Без оплаты и платных сервисов.</span></div>
+      <div class="info-card"><strong>Без сбора контактов</strong><span class="muted">Не просим ФИО, телефон, email и не создаём аккаунт.</span></div>
+      <div class="info-card"><strong>Ссылки на источники</strong><span class="muted">У каждой записи указан источник и дата обращения.</span></div>
+    </div>
+    <p><button class="link-btn" type="button" data-action="go-feedback">Оставить анонимный отзыв</button></p>
+  </section>
+
+  <section id="screen-catalog" class="screen hidden">
+    <h2>Каталог вузов и программ</h2>
+    <p class="muted">У каждой записи указан источник и дата обращения; экспертная проверка не проводилась.</p>
+    <div class="filters">
+      <label class="field">Поиск
+        <input id="catalogSearch" type="search" placeholder="Вуз, программа, направление">
+      </label>
+      <label class="field">Уровень
+        <select id="filterDegree">
+          <option value="">Любой уровень</option>
+          <option value="bachelor">Бакалавриат</option>
+          <option value="master">Магистратура</option>
+          <option value="language">Языковой курс</option>
+        </select>
+      </label>
+      <label class="field">Направление
+        <select id="filterField">
+          <option value="">Любое направление</option>
+          <option value="engineering">Инженерия</option>
+          <option value="economics">Экономика</option>
+          <option value="it">IT</option>
+          <option value="language">Китайский язык</option>
+          <option value="medicine">Медицина</option>
+          <option value="humanities">Гуманитарные науки</option>
+        </select>
+      </label>
+      <label class="field">Язык обучения
+        <select id="filterLanguage">
+          <option value="">Любой язык</option>
+          <option value="chinese">Китайский</option>
+          <option value="english">Английский</option>
+        </select>
+      </label>
+      <label class="field">Требуемый HSK
+        <select id="filterHsk">
+          <option value="">Любой HSK</option>
+          <option value="0">HSK не требуется</option>
+          <option value="4">HSK 4</option>
+          <option value="5">HSK 5</option>
+          <option value="6">HSK 6</option>
+        </select>
+      </label>
+      <label class="field">Город
+        <select id="filterCity">
+          <option value="">Любой город</option>
+        </select>
+      </label>
+      <label class="checkbox-line">
+        <input id="filterScholarship" type="checkbox">
+        Только со стипендией
+      </label>
+      <div class="checkbox-line" style="padding-top:0">
+        <button class="btn btn-small" type="button" data-action="reset-filters">Сбросить фильтры</button>
+      </div>
+    </div>
+    <p id="catalogCount" class="muted" style="margin-top:12px">Загрузка...</p>
+    <div id="catalogList" class="card-list"></div>
+  </section>
+
+  <section id="screen-detail" class="screen hidden">
+    <h2>Программа</h2>
+    <div id="detailContent" class="loading">Загрузка...</div>
+  </section>
+
+  <section id="screen-form" class="screen hidden">
+    <h2>Анкета образовательного профиля</h2>
+    <p class="muted">Укажите только образовательные параметры. Не вводите ФИО, телефон, email.</p>
+    <div class="notice">Данные анкеты сохраняются только в вашем браузере.</div>
+    <form id="profileForm" class="form-card" novalidate>
+      <div class="form-grid">
+        <label class="field">Уровень образования *
+          <select id="profileDegree" required>
+            <option value="">Выберите</option>
+            <option value="bachelor">Бакалавриат</option>
+            <option value="master">Магистратура</option>
+            <option value="language">Языковой курс</option>
+          </select>
+        </label>
+        <label class="field">Направление *
+          <select id="profileField" required>
+            <option value="">Выберите</option>
+            <option value="engineering">Инженерия</option>
+            <option value="economics">Экономика</option>
+            <option value="it">IT</option>
+            <option value="language">Китайский язык</option>
+            <option value="medicine">Медицина</option>
+            <option value="humanities">Гуманитарные науки</option>
+          </select>
+        </label>
+        <label class="field">Язык обучения *
+          <select id="profileLanguage" required>
+            <option value="">Выберите</option>
+            <option value="chinese">Китайский</option>
+            <option value="english">Английский</option>
+          </select>
+        </label>
+        <label class="field">Мой HSK
+          <select id="profileHsk">
+            <option value="0">Нет</option>
+            <option value="3">HSK 3</option>
+            <option value="4">HSK 4</option>
+            <option value="5">HSK 5</option>
+            <option value="6">HSK 6</option>
+          </select>
+        </label>
+        <label class="field">Город
+          <select id="profileCity">
+            <option value="any">Любой</option>
+          </select>
+        </label>
+        <label class="checkbox-line">
+          <input id="profileScholarship" type="checkbox">
+          Интересна стипендия
+        </label>
+      </div>
+      <div id="formError" class="error" role="alert"></div>
+      <div class="actions" style="margin-bottom:0">
+        <button class="btn btn-primary" type="submit">Показать программы</button>
+        <button class="btn" type="button" data-action="go-home">На главную</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="screen-recs" class="screen hidden">
+    <h2>Подбор по формальным параметрам</h2>
+    <div id="recsContent" class="loading">Загрузка...</div>
+  </section>
+
+  <section id="screen-checklist" class="screen hidden">
+    <h2>Персональный чек-лист документов</h2>
+    <div id="checklistContent" class="loading">Загрузка...</div>
+  </section>
+
+  <section id="screen-faq" class="screen hidden">
+    <h2>FAQ</h2>
+    <p class="muted">Проверяйте официальные страницы вузов и дату обращения.</p>
+    <label class="field" style="max-width:520px">Поиск по вопросам
+      <input id="faqSearch" type="search" placeholder="Например: HSK, документы, стипендия">
+    </label>
+    <div id="faqList" class="card-list"></div>
+  </section>
+
+  <section id="screen-feedback" class="screen hidden">
+    <h2>Анонимный отзыв</h2>
+    <p class="muted">Оценки и комментарий сохраняются только в вашем браузере. Контакты не запрашиваются.</p>
+    <form id="feedbackForm" class="form-card" novalidate>
+      <div class="form-grid">
+        <label class="field">Насколько полезен подбор? *
+          <select id="fbUsefulness" required>
+            <option value="">Выберите</option>
+            <option value="1">1 — бесполезно</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 — очень полезно</option>
+          </select>
+        </label>
+        <label class="field">Насколько понятен чек-лист? *
+          <select id="fbClarity" required>
+            <option value="">Выберите</option>
+            <option value="1">1 — непонятно</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 — очень понятно</option>
+          </select>
+        </label>
+      </div>
+      <label class="field" style="margin-top:10px">Комментарий
+        <textarea id="fbComment" placeholder="Что было полезно, чего не хватило"></textarea>
+      </label>
+      <div id="fbError" class="error" role="alert"></div>
+      <div class="actions" style="margin-bottom:0">
+        <button class="btn btn-primary" type="submit">Отправить отзыв</button>
+        <button class="btn" type="button" data-action="go-home">На главную</button>
+      </div>
+    </form>
+    <div id="feedbackThanks" class="empty hidden">
+      <strong>Спасибо!</strong>
+      <p>Отзыв сохранён локально в вашем браузере.</p>
+      <button class="btn btn-primary" type="button" data-action="go-home">Вернуться на главную</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>ChinaPath. Данные перенесены с официальных страниц вузов; экспертная проверка не проводилась. Требования вузов меняются — проверяйте официальный сайт и дату обращения. Сервис не собирает контакты и не гарантирует поступление.</p>
+  <button class="link-btn" type="button" data-action="go-feedback">Оставить анонимный отзыв</button>
+  <div style="margin-top:12px">
+    <button class="btn btn-small" type="button" data-action="export-data">Экспорт данных (JSON)</button>
+    <label class="btn btn-small" style="display:inline-flex">
+      Импорт JSON
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </label>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <div class="bottom-nav-inner">
+    <button type="button" data-nav="catalog"><span class="ico">&#9649;</span>Каталог</button>
+    <button type="button" data-nav="form"><span class="ico">&#10094;</span>Подбор</button>
+    <button type="button" data-nav="checklist"><span class="ico">&#9745;</span>Чек-лист</button>
+    <button type="button" data-nav="faq"><span class="ico">?</span>FAQ</button>
+  </div>
+</nav>
+
+<div id="resetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-card">
+    <h3 id="resetTitle">Сбросить данные?</h3>
+    <p class="muted">Будут удалены профиль, чек-лист и отзывы в этом браузере. Действие нельзя отменить.</p>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-action="cancel-reset">Отмена</button>
+      <button class="btn btn-danger" type="button" data-action="confirm-reset">Сбросить</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

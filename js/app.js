@@ -1,4 +1,5 @@
 (function() {
+  console.log('ChinaPath JS loaded');
   'use strict';
 
   const DEGREE_LABEL = { bachelor: 'Бакалавриат', master: 'Магистратура', language: 'Языковой курс' };
@@ -16,6 +17,7 @@
     allDocuments: [],
     allFaq: [],
     storageAvailable: (function() {
+  console.log('ChinaPath JS loaded');
       try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; } catch(e) { return false; }
     })()
   };
@@ -401,6 +403,7 @@
   }
 
   document.addEventListener('click', function(e) {
+    console.log('Click:', e.target);
     var navEl = e.target.closest('[data-nav]');
     if (navEl) { e.preventDefault(); navigate(navEl.getAttribute('data-nav')); return; }
     var actionEl = e.target.closest('[data-action]');
@@ -529,6 +532,7 @@
       fetch('data/faq.json').then(function(r){ return r.json(); })
     ]);
     loadAll.then(function(results) {
+      console.log('Data loaded:', results.length);
       state.allPrograms = results[0] || [];
       state.allUniversities = results[1] || [];
       state.allDocuments = results[2] || [];
